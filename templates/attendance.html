@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management - EduManage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <section class="form-section">
+
+            <h1>Attendance Management</h1>
+            <p>Mark and manage student attendance.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="success">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            {% if role in ['admin', 'teacher'] %}
+            <h2>Mark Attendance</h2>
+
+            <form action="/attendance/add" method="POST" class="student-form">
+
+                <label>Student</label>
+                <select name="student_id" required>
+                    <option value="">Select Student</option>
+                    {% for student in students %}
+                    <option value="{{ student.id }}">
+                        {{ student.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Course</label>
+                <select name="course_id" required>
+                    <option value="">Select Course</option>
+                    {% for course in courses %}
+                    <option value="{{ course.id }}">
+                        {{ course.course_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Attendance Date</label>
+                <input type="date" name="attendance_date" required>
+
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="">Select Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Late">Late</option>
+                </select>
+
+                <button type="submit">Save Attendance</button>
+            </form>
+            {% endif %}
+
+            <h2>Attendance Records</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in attendance %}
+                        <tr>
+                            <td>{{ record.student_name }}</td>
+                            <td>{{ record.course_name }}</td>
+                            <td>{{ record.attendance_date }}</td>
+                            <td>{{ record.status }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="empty">
+                                No attendance records available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p><a href="/">Back to Dashboard</a></p>
+
+        </section>
+    </div>
+</body>
+</html>
+

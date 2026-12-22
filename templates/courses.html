@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management - EduManage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <section class="form-section">
+
+            <h1>Course Management</h1>
+            <p>Add and manage academic courses.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="success">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            {% if role in ['admin', 'teacher'] %}
+            <h2>Add New Course</h2>
+
+            <form action="/courses/add" method="POST" class="student-form">
+                <input type="text" name="course_name"
+                       placeholder="Course Name" required>
+
+                <input type="text" name="course_code"
+                       placeholder="Course Code" required>
+
+                <input type="text" name="description"
+                       placeholder="Description">
+
+                <button type="submit">Add Course</button>
+            </form>
+            {% endif %}
+
+            <h2>Available Courses</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Course Name</th>
+                            <th>Course Code</th>
+                            <th>Description</th>
+                            {% if role in ['admin', 'teacher'] %}
+                            <th>Actions</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for course in courses %}
+                        <tr>
+                            <td>{{ course.id }}</td>
+
+                            <td>
+                                {% if role in ['admin', 'teacher'] %}
+                                <form action="/courses/update/{{ course.id }}"
+                                      method="POST">
+                                    <input type="text" name="course_name"
+                                           value="{{ course.course_name }}" required>
+                            </td>
+
+                            <td>
+                                    <input type="text" name="course_code"
+                                           value="{{ course.course_code }}" required>
+                            </td>
+
+                            <td>
+                                    <input type="text" name="description"
+                                           value="{{ course.description or '' }}">
+                            </td>
+
+                            <td>
+                                    <button type="submit">Update</button>
+                                </form>
+
+                                <form action="/courses/delete/{{ course.id }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Are you sure you want to delete this course?');">
+                                    <button type="submit">Delete</button>
+                                </form>
+                            </td>
+
+                                {% else %}
+                                    {{ course.course_name }}
+                            </td>
+                            <td>{{ course.course_code }}</td>
+                            <td>{{ course.description or '-' }}</td>
+                                {% endif %}
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="empty">
+                                No courses available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p><a href="/">Back to Dashboard</a></p>
+
+        </section>
+    </div>
+</body>
+</html>
+

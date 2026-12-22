@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grades Management | EduManage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <section class="form-section">
+
+            <h1>Grades Management</h1>
+            <p>Manage student academic performance.</p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="success">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- Add Grade Form -->
+            {% if role in ['admin', 'teacher'] %}
+
+            <h2>Add Student Grade</h2>
+
+            <form action="{{ url_for('add_grade') }}"
+                  method="POST"
+                  class="student-form">
+
+                <label for="student_id">Select Student</label>
+                <select name="student_id" id="student_id" required>
+                    <option value="">Choose Student</option>
+                    {% for student in students %}
+                    <option value="{{ student.id }}">
+                        {{ student.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label for="course_id">Select Course</label>
+                <select name="course_id" id="course_id" required>
+                    <option value="">Choose Course</option>
+                    {% for course in courses %}
+                    <option value="{{ course.id }}">
+                        {{ course.course_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label for="assessment">Assessment Name</label>
+                <input
+                    type="text"
+                    id="assessment"
+                    name="assessment"
+                    placeholder="Example: Internal Test 1"
+                    required
+                >
+
+                <label for="marks_obtained">Marks Obtained</label>
+                <input
+                    type="number"
+                    id="marks_obtained"
+                    name="marks_obtained"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+                <label for="max_marks">Maximum Marks</label>
+                <input
+                    type="number"
+                    id="max_marks"
+                    name="max_marks"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <button type="submit">Save Grade</button>
+
+            </form>
+
+            {% endif %}
+
+            <!-- Grade Records -->
+            <h2>Student Grade Records</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Assessment</th>
+                            <th>Marks Obtained</th>
+                            <th>Maximum Marks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in grades %}
+                        <tr>
+                            <td>{{ record.student_name }}</td>
+                            <td>{{ record.course_name }}</td>
+                            <td>{{ record.assessment }}</td>
+                            <td>{{ record.marks_obtained }}</td>
+                            <td>{{ record.max_marks }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5">
+                                No grade records available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                <a href="/">Back to Dashboard</a>
+            </p>
+
+        </section>
+    </div>
+
+</body>
+</html>
+

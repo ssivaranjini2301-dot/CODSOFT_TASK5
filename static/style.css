@@ -1,0 +1,316 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f5fb;
+    color: #252b45;
+}
+
+/* Navigation */
+.topbar {
+    background: linear-gradient(110deg, #171b42, #5141a8);
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.topbar span {
+    font-size: 14px;
+    color: #e2defe;
+}
+
+/* Main container */
+.container {
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+/* Welcome section */
+.welcome {
+    background: linear-gradient(120deg, #24245c, #6650c7);
+    color: white;
+    padding: 38px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(53, 43, 125, 0.18);
+}
+
+.tagline {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c9c1ff;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #e4e0ff;
+}
+
+.welcome-icon {
+    font-size: 65px;
+}
+
+/* Statistics */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin: 28px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e9e7f5;
+    box-shadow: 0 5px 18px rgba(30, 25, 75, 0.05);
+}
+
+.stat-card span {
+    color: #77758e;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #5141a8;
+    margin: 10px 0;
+}
+
+.stat-card p {
+    color: #9290a3;
+    font-size: 13px;
+}
+
+/* Sections */
+.form-section,
+.records-section {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+    box-shadow: 0 5px 18px rgba(30, 25, 75, 0.05);
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    color: #29264f;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #858399;
+}
+
+/* Form */
+.student-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dedced;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #6650c7;
+    box-shadow: 0 0 0 3px #eeeaff;
+}
+
+button {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: #6650c7;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+/* Table */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #f0edff;
+    color: #5141a8;
+    text-align: left;
+    padding: 16px;
+    font-size: 13px;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #efedf5;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #faf9ff;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.edit {
+    background: #15966b;
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.delete {
+    background: #e34c63;
+    padding: 9px 14px;
+    font-size: 13px;
+}
+
+.empty {
+    text-align: center;
+    color: #88849d;
+    padding: 30px;
+}
+
+/* Messages */
+.success {
+    background: #e2f8ed;
+    color: #13834f;
+    padding: 14px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9290a3;
+    font-size: 13px;
+}
+
+/* Mobile layout */
+@media (max-width: 750px) {
+    .topbar {
+        padding: 18px 5%;
+        gap: 10px;
+    }
+
+    .topbar span {
+        font-size: 11px;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .welcome-icon {
+        font-size: 40px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .student-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section,
+    .records-section {
+        padding: 20px;
+    }
+}
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: white;
+    font-size: 14px;
+}
+
+.user-info a {
+    background: white;
+    color: #5141a8;
+    padding: 9px 15px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.user-info a:hover {
+    background: #eeeaff;
+}
+.dashboard-nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.dashboard-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dashboard-nav a:hover {
+    color: #d4ccff;
+}

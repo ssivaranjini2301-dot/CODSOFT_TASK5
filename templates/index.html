@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage - Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">EduManage</div>
+
+    <nav class="dashboard-nav">
+        <a href="/">Dashboard</a>
+        <a href="/courses">Courses</a>
+        <a href="/attendance">Attendance</a>
+        <a href="/grades">Grades</a>
+    </nav>
+
+    <div class="user-info">
+        Welcome, {{ name }} ({{ role|title }})
+        <a href="/logout">Logout</a>
+    </div>
+
+</header>
+
+<main class="container">
+
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <div>
+            <p class="tagline">ADMINISTRATION PANEL</p>
+            <h1>Student Management System</h1>
+            <p class="subtitle">
+                Manage student information in one place.
+            </p>
+        </div>
+
+        <div class="welcome-icon">🎓</div>
+    </section>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="success">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Statistics -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total Students</span>
+            <h2>{{ students|length }}</h2>
+            <p>Registered students</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Management</span>
+            <h2>Active</h2>
+            <p>Student records system</p>
+        </div>
+
+    </section>
+
+    <!-- Add Student Form -->
+    {% if role in ['admin', 'teacher'] %}
+
+    <section class="form-section">
+
+        <div class="section-heading">
+            <h2>Add New Student</h2>
+            <p>Enter the student's information below.</p>
+        </div>
+
+        <form action="/add" method="POST" class="student-form">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Student Name"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required
+            >
+
+            <input
+                type="text"
+                name="course"
+                placeholder="Course"
+                required
+            >
+
+            <button type="submit">Add Student</button>
+
+        </form>
+
+    </section>
+
+    {% endif %}
+
+    <!-- Student Records -->
+    <section class="records-section">
+
+        <div class="section-heading">
+            <h2>Student Records</h2>
+            <p>View and manage registered student details.</p>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.course }}</td>
+
+                        <td class="actions">
+
+                            {% if role in ['admin', 'teacher'] %}
+                            <a href="/edit/{{ student.id }}" class="edit">
+                                Edit
+                            </a>
+                            {% endif %}
+
+                            {% if role == 'admin' %}
+                            <form
+                                action="/delete/{{ student.id }}"
+                                method="POST"
+                            >
+                                <button class="delete" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No student records found. Add your first student!
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        EduManage | Cloud-Based Student Management System
+    </footer>
+
+</main>
+
+</body>
+</html>
+
